@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f8f7ff">
+  <meta name="description" content="Practice real-life English conversations with Lily, your friendly AI conversation partner.">
+  
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <title>Lily Talk — English, naturally.</title>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="Lily Talk home">
+        <span class="brand-mark"><span></span><span></span><span></span></span>
+        <span>Lily<span class="brand-light">Talk</span><small>ENGLISH STUDIO</small></span>
+      </a>
+      <div class="side-label">YOUR SPACE</div>
+      <button class="nav-item active" data-view="practice"><span class="nav-icon">◉</span> Practice room <span class="nav-dot"></span></button>
+      <button class="nav-item" data-view="progress"><span class="nav-icon">↗</span> My progress</button>
+      <button class="nav-item" data-view="saved"><span class="nav-icon">♡</span> Saved phrases</button>
+      <div class="sidebar-bottom">
+        <div class="streak-card"><div class="streak-top"><span>✦ YOUR STREAK</span><span class="flame">♨</span></div><strong id="streakCount">1 day</strong><p>Little steps, big progress.</p><div class="week-dots"><i class="done">M</i><i class="today">T</i><i>W</i><i>T</i><i>F</i><i>S</i><i>S</i></div></div>
+        <div class="profile"><div class="profile-avatar">K</div><div><strong>My learning space</strong><small>Keep showing up ✨</small></div><span class="profile-more">···</span></div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button class="mobile-menu icon-button" id="menuBtn" aria-label="Open menu">☰</button>
+        <div class="breadcrumb">Practice room <span>/</span> <strong>Free conversation</strong></div>
+        <div class="top-actions"><span class="online-pill"><i></i> AI tutor ready</span><button id="installBtn" class="install-btn" hidden>＋ Install app</button><button class="icon-button" id="settingsBtn" aria-label="Settings">⚙</button></div>
+      </header>
+
+      <section class="welcome-row">
+        <div><div class="eyebrow"><span class="sparkle">✳</span> YOUR DAILY ENGLISH MOMENT</div><h1>Let's find your <em>voice.</em></h1><p class="welcome-sub">No pressure. No perfect English needed. Just you, Lily, and a little progress.</p></div>
+        <div class="daily-goal"><div class="goal-ring"><span>5<small>/15</small></span></div><div><strong>Daily practice</strong><small>5 of 15 minutes</small></div></div>
+      </section>
+
+      <section class="workspace">
+        <div class="conversation-card">
+          <div class="conversation-head"><div><span class="live-dot"></span><span id="sessionLabel">FREE CONVERSATION</span></div><div class="head-tools"><span class="level-tag" id="levelTag">B1 · INTERMEDIATE</span><button class="icon-button tiny" id="clearBtn" title="Start a fresh conversation">↻</button></div></div>
+          <div class="avatar-stage">
+            <div class="stage-orb orb-one"></div><div class="stage-orb orb-two"></div><div class="stage-glow"></div>
+            <div class="avatar-halo"></div>
+            <div class="lily-avatar" id="lilyAvatar" aria-label="Original animated Lily-style AI tutor avatar">
+              <div class="hair-back"></div><div class="neck"></div><div class="body"><div class="collar"></div></div>
+              <div class="hair-side left"></div><div class="hair-side right"></div>
+              <div class="face"><div class="hair-top"><i></i></div><div class="brow brow-l"></div><div class="brow brow-r"></div><div class="eye eye-l"><i></i></div><div class="eye eye-r"><i></i></div><div class="blush blush-l"></div><div class="blush blush-r"></div><div class="nose"></div><div class="mouth" id="avatarMouth"></div></div>
+              <div class="ear ear-l"></div><div class="ear ear-r"></div>
+              <div class="hair-fringe"></div><div class="hair-lock lock-l"></div><div class="hair-lock lock-r"></div>
+              <div class="earring"></div>
+            </div>
+            <div class="live-controls"><button type="button" id="liveBtn" class="live-btn">📞 Live talk</button><button type="button" id="liveMuteBtn" class="live-btn mute" hidden>🎙 Mute</button></div>
+            <div class="floating-chip chip-top"><span>✦</span> Your friendly coach</div>
+            <div class="floating-chip chip-bottom"><span class="sound-bars"><i></i><i></i><i></i><i></i></span> <span id="avatarStatus">Listening is easy. Take your time.</span></div>
+          </div>
+          <div class="tutor-intro"><div class="tutor-name-row"><div><h2>Lily <span class="verified">✦</span></h2><p>Your AI English conversation partner</p></div><div class="voice-badge"><span>♫</span> Gentle & encouraging</div></div></div>
+          <div class="chat-area" id="chatArea" aria-live="polite">
+            <div class="message tutor-message"><div class="message-avatar">L</div><div class="message-content"><div class="message-meta">Lily <span>just now</span></div><p>Hey! 💜 I'm so happy you're here. We can talk about literally anything. What's something you've been thinking about lately?</p><button class="speak-inline" data-speak="Hey! I'm so happy you're here. We can talk about literally anything. What's something you've been thinking about lately?">▶ Listen</button></div></div>
+          </div>
+          <div class="quick-replies" id="quickReplies"><button>My future plans</button><button>Movies & shows</button><button>Surprise me ✨</button></div>
+          <div class="composer">
+            <button class="tool-btn" id="micBtn" title="Speak in English" aria-label="Start voice input">🎙<span class="mic-label">Speak</span></button>
+            <textarea id="messageInput" rows="1" placeholder="Type what you'd like to say..." aria-label="Your message"></textarea>
+            <button class="send-btn" id="sendBtn" aria-label="Send message">↑</button>
+          </div>
+          <div class="composer-footer"><span><span class="lock-icon">◇</span> A safe space to make mistakes</span><span id="voiceHint">Press 🎙 to speak · Enter to send</span></div>
+        </div>
+
+        <aside class="right-rail">
+          <div class="rail-heading"><div><span class="eyebrow">MAKE IT YOURS</span><h3>Today's conversation</h3></div><span class="tiny-spark">✦</span></div>
+          <div class="topic-card"><div class="topic-illustration"><span class="topic-sun"></span><span class="topic-mountain m1"></span><span class="topic-mountain m2"></span><span class="topic-path"></span></div><div class="topic-body"><div class="topic-meta"><span class="topic-category" id="topicCategory">EVERYDAY LIFE</span><span class="topic-time">◷ 5–10 min</span></div><h3 id="topicTitle">A little life update</h3><p id="topicDesc">Tell Lily what's new in your world, big or small.</p><button id="changeTopicBtn" class="text-action">Choose a different topic <span>↗</span></button></div></div>
+          <div class="setting-card"><div class="setting-title"><span class="setting-icon">Aa</span><div><strong>Your English level</strong><small>We'll adapt to you</small></div></div><div class="level-options" id="levelOptions"><button data-level="A2">A2</button><button class="selected" data-level="B1">B1</button><button data-level="B2">B2</button><button data-level="C1">C1</button></div><div class="setting-divider"></div><label class="toggle-row"><span><strong>Gentle corrections</strong><small>Learn as you chat</small></span><input type="checkbox" id="correctionToggle" checked><i class="toggle-ui"></i></label><label class="toggle-row"><span><strong>Speak replies aloud</strong><small>Practice listening too</small></span><input type="checkbox" id="speakToggle" checked><i class="toggle-ui"></i></label></div>
+          <div class="phrase-card"><div class="phrase-heading"><span>✧</span><strong>Little phrase of the day</strong></div><p id="phraseText">“That sounds like a plan!”</p><small>A natural way to agree with an idea.</small><button id="savePhraseBtn" class="save-phrase">♡ Save phrase</button></div>
+          <div class="mini-note"><span>✦</span><p><strong>Remember:</strong> Fluency grows when you feel comfortable speaking—not when every sentence is perfect.</p></div>
+        </aside>
+      </section>
+      <footer class="page-footer"><span>Made for your next brave sentence. <span class="heart">♥</span></span><span>LilyTalk <b>•</b> Practice kindly, every day</span></footer>
+    </main>
+  </div>
+
+  <dialog id="topicDialog" class="modal"><form method="dialog"><div class="modal-head"><div><span class="eyebrow">PICK YOUR SCENE</span><h2>What shall we talk about?</h2></div><button class="icon-button" aria-label="Close">×</button></div><p class="modal-sub">Choose a topic or make up your own. Lily will follow your lead.</p><div class="topic-grid" id="topicGrid"></div><label class="custom-topic-label" for="customTopic">Or write your own topic</label><div class="custom-topic-row"><input id="customTopic" placeholder="e.g. Moving abroad, technology, my dream job…"><button type="button" id="customTopicBtn">Use topic</button></div></form></dialog>
+  <dialog id="settingsDialog" class="modal settings-modal"><form method="dialog"><div class="modal-head"><div><span class="eyebrow">YOUR SPACE</span><h2>Practice settings</h2></div><button class="icon-button" aria-label="Close">×</button></div><p class="modal-sub">Everything is stored on this device only. Your Gemini API key is saved locally on your phone and sent only to Google.</p><div class="settings-info" style="display:block"><strong>Gemini API</strong><p style="margin:6px 0">Get a free key from Google AI Studio.</p><input id="geminiKey" type="password" placeholder="API key" autocomplete="off" style="width:100%;margin:4px 0;padding:10px;border-radius:10px;border:1px solid #ccc;box-sizing:border-box"><input id="geminiModel" type="text" placeholder="Model (gemini-2.5-flash)" style="width:100%;margin:4px 0;padding:10px;border-radius:10px;border:1px solid #ccc;box-sizing:border-box"><input id="geminiBase" type="url" placeholder="Custom API address (optional, e.g. your proxy)" style="width:100%;margin:4px 0;padding:10px;border-radius:10px;border:1px solid #ccc;box-sizing:border-box"><input id="liveModel" type="text" placeholder="Live model (optional, auto-detected)" style="width:100%;margin:4px 0;padding:10px;border-radius:10px;border:1px solid #ccc;box-sizing:border-box"><p style="margin:4px 0;font-size:11px">Live talk works best with headphones.</p><button type="button" id="saveApiBtn" class="install-btn" style="margin-top:6px">Save</button></div><div class="settings-info"><span>✦</span><div><strong>Voice input</strong><p>Uses your browser's speech recognition support. Availability depends on your browser and language settings.</p></div></div><div class="settings-info"><span>◈</span><div><strong>Voice replies</strong><p>Uses the device's built-in English speech voice. You can change voices in your device settings.</p></div></div></form></dialog>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js" defer></script>
+  <script src="live.js" defer></script>
+</body>
+</html>

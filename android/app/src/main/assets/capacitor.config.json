@@ -1,0 +1,8 @@
+{
+	"appId": "com.kian.lilytalk",
+	"appName": "Lily Talk",
+	"webDir": "www",
+	"android": {
+		"allowMixedContent": false
+	}
+}
